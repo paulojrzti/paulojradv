@@ -1,0 +1,2635 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autoridade Jurídica no Google</title>
+  <meta name="description" content="Construa autoridade e previsibilidade de demanda para o seu escritório jurídico.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --ink: #111214;
+      --blue-black: #2c3440;
+      --paper: #f2f3f5;
+      --mist: #d9dbde;
+      --ash: #a9aaae;
+      --graphite: #545456;
+      --text: #f2f3f5;
+      --muted: #c1c3c7;
+      --silver-1: #ffffff;
+      --silver-2: #d9dbde;
+      --silver-3: #a9aaae;
+      --line: rgba(242, 243, 245, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(17, 18, 20, 0.97) 0%, rgba(17, 18, 20, 0.82) 35%, rgba(44, 52, 64, 0.18) 66%, rgba(17, 18, 20, 0.02) 100%),
+        linear-gradient(0deg, rgba(17, 18, 20, 0.7) 0%, rgba(17, 18, 20, 0.06) 42%),
+        url("hero.png") center right / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 28vh;
+      background: linear-gradient(180deg, rgba(17, 18, 20, 0), var(--bg) 88%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      width: min(1160px, calc(100% - 48px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+
+    .hero__content {
+      width: min(680px, 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--mist);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: var(--ash);
+    }
+
+    h1 {
+      max-width: 11.8em;
+      margin: 0;
+      background: linear-gradient(100deg, var(--silver-1) 0%, var(--silver-2) 34%, var(--ash) 68%, var(--paper) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 6vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.06;
+      text-wrap: balance;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.44));
+    }
+
+    h1 .amount {
+      display: inline-block;
+      background: linear-gradient(105deg, #d7e5d6 0%, #7f9f82 24%, #3f6048 52%, #a8bfa8 74%, #2f4638 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .subhead {
+      position: relative;
+      max-width: 620px;
+      margin: 30px 0 0;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      line-height: 1.82;
+      letter-spacing: 0.01em;
+    }
+
+    .subhead::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.42em;
+      width: 1px;
+      height: calc(100% - 0.84em);
+      background: linear-gradient(180deg, #9bb69b 0%, #496f55 46%, rgba(73, 111, 85, 0.24) 72%, rgba(73, 111, 85, 0) 100%);
+      border-radius: 999px;
+      transform: scaleY(var(--line-scale, 1));
+      transform-origin: top;
+    }
+
+    .subhead strong {
+      color: #ffffff;
+      font-weight: 650;
+      text-shadow: none;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 28px;
+      border: 1px solid rgba(155, 182, 155, 0.7);
+      border-radius: 4px;
+      color: #f2f3f5;
+      background:
+        linear-gradient(135deg, rgba(217, 219, 222, 0.18) 0%, rgba(217, 219, 222, 0) 24%),
+        linear-gradient(135deg, #7f9f82 0%, #496f55 42%, #263c30 100%);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .cta svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      fill: currentColor;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(215, 229, 214, 0.86);
+      color: #ffffff;
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.34);
+      filter: contrast(1.05) brightness(1.03);
+      outline: none;
+    }
+
+    .note {
+      max-width: 230px;
+      color: rgba(217, 219, 222, 0.68);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .marquee {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(242, 243, 245, 0.1);
+      border-bottom: 1px solid rgba(242, 243, 245, 0.1);
+      background:
+        linear-gradient(90deg, rgba(17, 18, 20, 0.92), rgba(31, 36, 43, 0.54), rgba(17, 18, 20, 0.92));
+    }
+
+    .marquee::before,
+    .marquee::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      width: min(120px, 18vw);
+      pointer-events: none;
+    }
+
+    .marquee::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg), rgba(17, 18, 20, 0));
+    }
+
+    .marquee::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--bg), rgba(17, 18, 20, 0));
+    }
+
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 24s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee__group {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding: 18px 17px;
+      white-space: nowrap;
+    }
+
+    .marquee__group span {
+      color: rgba(217, 219, 222, 0.68);
+      font-size: clamp(0.86rem, 1.4vw, 1.04rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .marquee__group i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ash);
+      opacity: 0.38;
+    }
+
+    @keyframes marquee-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .leak {
+      position: relative;
+      overflow: hidden;
+      padding: 118px 0 132px;
+      background:
+        linear-gradient(180deg, var(--bg) 0%, #16191c 48%, #111214 100%);
+    }
+
+    .leak::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(242, 243, 245, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 243, 245, 0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 76%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .leak__inner {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .leak__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--ash);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .leak__label::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--graphite);
+    }
+
+    .leak__title {
+      max-width: 760px;
+      margin: 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 5vw, 5rem);
+      font-weight: 500;
+      line-height: 1;
+      text-wrap: balance;
+    }
+
+    .leak-dashboard {
+      display: grid;
+      grid-template-columns: 0.85fr 1.4fr;
+      gap: 1px;
+      margin-top: 58px;
+      border: 1px solid rgba(242, 243, 245, 0.12);
+      background: rgba(242, 243, 245, 0.1);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+    }
+
+    .leak-dashboard__side,
+    .leak-dashboard__main {
+      background:
+        linear-gradient(145deg, rgba(44, 52, 64, 0.82) 0%, rgba(17, 18, 20, 0.94) 100%);
+      backdrop-filter: blur(14px);
+    }
+
+    .leak-dashboard__side {
+      padding: 28px;
+    }
+
+    .leak-dashboard__main {
+      padding: 10px 0;
+    }
+
+    .metric {
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(242, 243, 245, 0.12);
+    }
+
+    .metric__label,
+    .leak-row__kicker {
+      display: block;
+      color: var(--ash);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .metric__value {
+      display: block;
+      margin-top: 16px;
+      background: linear-gradient(105deg, #d7e5d6 0%, #7f9f82 26%, #3f6048 56%, #a8bfa8 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 5.6rem);
+      line-height: 0.9;
+    }
+
+    .metric__caption {
+      max-width: 280px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .leak-signal {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .leak-signal span {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(242, 243, 245, 0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .leak-signal strong {
+      color: var(--paper);
+      font-weight: 650;
+    }
+
+    .leak-row {
+      display: block;
+      padding: 30px 34px;
+      border-bottom: 1px solid rgba(242, 243, 245, 0.1);
+    }
+
+    .leak-row:last-child {
+      border-bottom: 0;
+    }
+
+    .leak-row h3 {
+      margin: 8px 0 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .leak-row p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+      line-height: 1.74;
+    }
+
+    .leak-row strong {
+      color: var(--paper);
+      font-weight: 650;
+    }
+
+    .relief {
+      position: relative;
+      overflow: hidden;
+      padding: 132px 0 148px;
+      background: linear-gradient(180deg, #f2f3f5 0%, #e5e7e8 100%);
+      color: var(--ink);
+    }
+
+    .relief::before {
+      content: "AQUISICAO AUTONOMA   AQUISICAO AUTONOMA   AQUISICAO AUTONOMA";
+      position: absolute;
+      left: 0;
+      top: 68px;
+      width: max-content;
+      color: rgba(17, 18, 20, 0.045);
+      font-size: clamp(4.2rem, 12vw, 11rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      white-space: nowrap;
+      animation: relief-title-scroll 32s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes relief-title-scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-33.333%);
+      }
+    }
+
+    .relief__inner {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .relief__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: rgba(17, 18, 20, 0.54);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .relief__label::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: rgba(17, 18, 20, 0.34);
+    }
+
+    .relief__title {
+      max-width: 960px;
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 5.2vw, 5.2rem);
+      font-weight: 500;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .relief-system {
+      position: relative;
+      margin-top: 86px;
+      padding-top: 52px;
+    }
+
+    .relief-system::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(17, 18, 20, 0), rgba(17, 18, 20, 0.46) 16%, rgba(17, 18, 20, 0.46) 84%, rgba(17, 18, 20, 0));
+      transform: scaleX(var(--system-line, 1));
+      transform-origin: left;
+    }
+
+    .relief-system__rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      pointer-events: none;
+    }
+
+    .relief-system__rail span {
+      justify-self: start;
+      width: 17px;
+      height: 17px;
+      border: 1px solid rgba(17, 18, 20, 0.48);
+      border-radius: 50%;
+      background: #f2f3f5;
+      box-shadow: inset 0 0 0 4px #d7e5d6;
+    }
+
+    .relief-system__rail span:nth-child(2) {
+      justify-self: center;
+    }
+
+    .relief-system__rail span:nth-child(3) {
+      justify-self: end;
+    }
+
+    .relief-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .relief-step {
+      min-width: 0;
+    }
+
+    .relief-step__number {
+      display: block;
+      margin-bottom: 22px;
+      color: rgba(17, 18, 20, 0.42);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .relief-step h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 2.4vw, 2.35rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .relief-step p {
+      margin: 22px 0 0;
+      color: rgba(17, 18, 20, 0.68);
+      font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+      line-height: 1.78;
+    }
+
+    .relief-step strong {
+      color: var(--ink);
+      font-weight: 720;
+    }
+
+    .relief-signature {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 82px;
+      color: rgba(17, 18, 20, 0.54);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .relief-signature::before,
+    .relief-signature::after {
+      content: "";
+      height: 1px;
+      background: rgba(17, 18, 20, 0.18);
+      flex: 1;
+    }
+
+    .relief-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      margin-top: 34px;
+      padding: 0 28px;
+      border: 1px solid rgba(17, 18, 20, 0.72);
+      border-radius: 4px;
+      color: #f2f3f5;
+      background:
+        linear-gradient(135deg, rgba(217, 219, 222, 0.16) 0%, rgba(217, 219, 222, 0) 24%),
+        linear-gradient(135deg, #2c3440 0%, #111214 100%);
+      box-shadow: 0 18px 38px rgba(17, 18, 20, 0.18);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .relief-cta:hover,
+    .relief-cta:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 44px rgba(17, 18, 20, 0.24);
+      filter: brightness(1.08);
+      outline: none;
+    }
+
+    .solution {
+      position: relative;
+      overflow: hidden;
+      padding: 128px 0 142px;
+      background: #111214;
+      color: var(--paper);
+    }
+
+    .solution::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(242, 243, 245, 0.06), rgba(242, 243, 245, 0)),
+        radial-gradient(circle at 18% 12%, rgba(127, 159, 130, 0.14), transparent 34%);
+      pointer-events: none;
+    }
+
+    .solution__inner {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .solution__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--ash);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .solution__label::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--graphite);
+    }
+
+    .solution__title {
+      max-width: 900px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 5rem);
+      font-weight: 500;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .solution__intro {
+      max-width: 720px;
+      margin: 28px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      line-height: 1.78;
+    }
+
+    .solution__intro strong {
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .solution-flow {
+      display: grid;
+      gap: 86px;
+      margin-top: 86px;
+    }
+
+    .solution-item {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 58px;
+    }
+
+    .solution-item:nth-child(even) {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    }
+
+    .solution-item:nth-child(even) .solution-media {
+      order: 2;
+    }
+
+    .solution-item:nth-child(even) .solution-copy {
+      order: 1;
+    }
+
+    .solution-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+      margin: 0;
+      border: 1px solid rgba(242, 243, 245, 0.12);
+      background: #1b1e22;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+    }
+
+    .solution-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(17, 18, 20, 0) 48%, rgba(17, 18, 20, 0.24) 100%),
+        linear-gradient(90deg, rgba(242, 243, 245, 0.08), rgba(242, 243, 245, 0));
+      pointer-events: none;
+    }
+
+    .solution-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      object-fit: cover;
+      filter: saturate(0.9) contrast(1.04);
+      transform: scale(1.02);
+    }
+
+    .solution-copy {
+      position: relative;
+      padding-top: 22px;
+      border-top: 1px solid rgba(242, 243, 245, 0.14);
+    }
+
+    .solution-copy__number {
+      display: block;
+      margin-bottom: 18px;
+      color: rgba(217, 219, 222, 0.54);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .solution-copy h3 {
+      margin: 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .solution-copy p {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.38vw, 1.12rem);
+      line-height: 1.78;
+    }
+
+    .solution-copy strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .method {
+      position: relative;
+      overflow: hidden;
+      padding: 132px 0 146px;
+      background:
+        linear-gradient(180deg, #111214 0%, #171a1e 100%);
+      color: var(--paper);
+    }
+
+    .method::before {
+      content: "PAULO JR";
+      position: absolute;
+      right: -0.08em;
+      top: 46px;
+      color: rgba(242, 243, 245, 0.035);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(5rem, 18vw, 16rem);
+      line-height: 0.9;
+      pointer-events: none;
+    }
+
+    .method__inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.18fr);
+      align-items: center;
+      gap: 72px;
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .method-photo {
+      position: relative;
+      min-height: 720px;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(242, 243, 245, 0.12);
+      background: #20242a;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.38);
+    }
+
+    .method-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(17, 18, 20, 0) 48%, rgba(17, 18, 20, 0.34) 100%),
+        linear-gradient(90deg, rgba(17, 18, 20, 0.18), rgba(17, 18, 20, 0));
+      pointer-events: none;
+    }
+
+    .method-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 720px;
+      object-fit: cover;
+      object-position: 50% 18%;
+      filter: saturate(0.92) contrast(1.03);
+    }
+
+    .method__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--ash);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .method__label::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--graphite);
+    }
+
+    .method__title {
+      max-width: 820px;
+      margin: 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 5vw, 5rem);
+      font-weight: 500;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .method-list {
+      display: grid;
+      margin-top: 58px;
+      border-top: 1px solid rgba(242, 243, 245, 0.14);
+    }
+
+    .method-point {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(242, 243, 245, 0.12);
+    }
+
+    .method-point__number {
+      color: rgba(217, 219, 222, 0.48);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .method-point h3 {
+      margin: 0;
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 2.2vw, 2.15rem);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .method-point p {
+      max-width: 660px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+      line-height: 1.74;
+    }
+
+    .final-cta {
+      position: relative;
+      overflow: hidden;
+      padding: 132px 0 142px;
+      background:
+        linear-gradient(180deg, #171a1e 0%, #111214 100%);
+      color: var(--paper);
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute;
+      inset: 1px 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(242, 243, 245, 0), rgba(242, 243, 245, 0.18), rgba(242, 243, 245, 0));
+    }
+
+    .final-cta::after {
+      content: "R$ 2.147,00";
+      position: absolute;
+      right: -0.08em;
+      bottom: 22px;
+      color: rgba(242, 243, 245, 0.035);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(5rem, 16vw, 14rem);
+      line-height: 0.85;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .final-cta__inner {
+      position: relative;
+      z-index: 1;
+      width: min(980px, calc(100% - 48px));
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .final-cta__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--ash);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .final-cta__label::before,
+    .final-cta__label::after {
+      content: "";
+      width: 40px;
+      height: 1px;
+      background: var(--graphite);
+    }
+
+    .final-cta__title {
+      margin: 0 auto;
+      max-width: 880px;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.45rem, 5.2vw, 5.35rem);
+      font-weight: 500;
+      line-height: 1;
+      text-wrap: balance;
+    }
+
+    .final-cta__text {
+      display: grid;
+      gap: 18px;
+      max-width: 720px;
+      margin: 34px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      line-height: 1.78;
+    }
+
+    .final-cta__text p {
+      margin: 0;
+    }
+
+    .final-cta__text strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .final-cta__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      margin-top: 42px;
+      padding: 0 30px;
+      border: 1px solid rgba(155, 182, 155, 0.72);
+      border-radius: 4px;
+      color: #f2f3f5;
+      background:
+        linear-gradient(135deg, rgba(217, 219, 222, 0.16) 0%, rgba(217, 219, 222, 0) 24%),
+        linear-gradient(135deg, #7f9f82 0%, #496f55 42%, #263c30 100%);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.32);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    .final-cta__button:hover,
+    .final-cta__button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 48px rgba(0, 0, 0, 0.38);
+      filter: brightness(1.05);
+      outline: none;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .diagnostic-modal[hidden] {
+      display: none;
+    }
+
+    .diagnostic-modal {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .diagnostic-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .diagnostic-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 8, 9, 0.74);
+      backdrop-filter: blur(14px);
+    }
+
+    .diagnostic-modal__dialog {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+      width: min(940px, 100%);
+      max-height: calc(100vh - 32px);
+      overflow: hidden;
+      border: 1px solid rgba(242, 243, 245, 0.14);
+      background: #111214;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.54);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 180ms ease;
+    }
+
+    .diagnostic-modal.is-open .diagnostic-modal__dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .diagnostic-modal__aside {
+      position: relative;
+      padding: 34px;
+      background:
+        linear-gradient(180deg, rgba(44, 52, 64, 0.92), rgba(17, 18, 20, 0.98)),
+        url("Man_seated_on_stool_suit_202605140151.jpeg") center 18% / cover no-repeat;
+      isolation: isolate;
+    }
+
+    .diagnostic-modal__aside::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(17, 18, 20, 0.42), rgba(17, 18, 20, 0.94));
+    }
+
+    .diagnostic-modal__aside p {
+      margin: 0;
+      color: rgba(242, 243, 245, 0.68);
+      font-size: 0.94rem;
+      line-height: 1.66;
+    }
+
+    .diagnostic-modal__aside strong {
+      display: block;
+      max-width: 260px;
+      margin-bottom: 18px;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.04;
+    }
+
+    .diagnostic-modal__content {
+      position: relative;
+      overflow: auto;
+      padding: 34px 34px 46px;
+      max-height: calc(100vh - 32px);
+      background:
+        linear-gradient(145deg, rgba(31, 36, 43, 0.92), rgba(17, 18, 20, 0.98));
+      scrollbar-gutter: stable;
+    }
+
+    .diagnostic-modal__close {
+      position: absolute;
+      z-index: 2;
+      top: 18px;
+      right: 18px;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(242, 243, 245, 0.16);
+      border-radius: 50%;
+      color: var(--paper);
+      background: rgba(17, 18, 20, 0.54);
+      cursor: pointer;
+    }
+
+    .diagnostic-modal__close:hover,
+    .diagnostic-modal__close:focus-visible {
+      border-color: rgba(242, 243, 245, 0.38);
+      outline: none;
+    }
+
+    .diagnostic-form__step[hidden] {
+      display: none;
+    }
+
+    .diagnostic-form__kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--ash);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .diagnostic-form h2 {
+      max-width: 520px;
+      margin: 0;
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .diagnostic-form__lead {
+      max-width: 560px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.68;
+    }
+
+    .diagnostic-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .question-progress {
+      display: flex;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .question-progress span {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(242, 243, 245, 0.12);
+      transition: background 180ms ease;
+    }
+
+    .question-progress span.is-active,
+    .question-progress span.is-complete {
+      background: linear-gradient(90deg, #7f9f82, #496f55);
+    }
+
+    .question-step {
+      margin-top: 34px;
+    }
+
+    .question-step[hidden] {
+      display: none;
+    }
+
+    .question-step .field {
+      max-width: 520px;
+    }
+
+    .question-step .field label {
+      color: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3.6vw, 3rem);
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.04;
+      text-transform: none;
+    }
+
+    .question-step .field input,
+    .question-step .field select {
+      min-height: 58px;
+      margin-top: 14px;
+      font-size: 1.02rem;
+    }
+
+    .question-hint {
+      max-width: 460px;
+      margin: 12px 0 0;
+      color: rgba(217, 219, 222, 0.64);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field--full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: rgba(242, 243, 245, 0.76);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid rgba(242, 243, 245, 0.14);
+      border-radius: 4px;
+      color: var(--paper);
+      background: rgba(242, 243, 245, 0.06);
+      padding: 0 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .field select {
+      cursor: pointer;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgba(155, 182, 155, 0.82);
+      box-shadow: 0 0 0 3px rgba(155, 182, 155, 0.12);
+    }
+
+    .field option {
+      color: #111214;
+    }
+
+    .permission {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .permission input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #496f55;
+    }
+
+    .diagnostic-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-bottom: 2px;
+    }
+
+    .diagnostic-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid rgba(155, 182, 155, 0.72);
+      border-radius: 4px;
+      color: #f2f3f5;
+      background:
+        linear-gradient(135deg, rgba(217, 219, 222, 0.16) 0%, rgba(217, 219, 222, 0) 24%),
+        linear-gradient(135deg, #7f9f82 0%, #496f55 42%, #263c30 100%);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .diagnostic-button--ghost {
+      border-color: rgba(242, 243, 245, 0.2);
+      color: var(--paper);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 1px;
+      margin-top: 28px;
+      border: 1px solid rgba(242, 243, 245, 0.12);
+      background: rgba(242, 243, 245, 0.1);
+    }
+
+    .review-list div {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      padding: 14px 16px;
+      background: rgba(17, 18, 20, 0.72);
+    }
+
+    .review-list dt {
+      color: var(--ash);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .review-list dd {
+      margin: 0;
+      color: var(--paper);
+      line-height: 1.45;
+    }
+
+    .diagnostic-success {
+      padding: 28px 0 6px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        height: 100vh;
+        background: url("mobile.png") top center / cover no-repeat;
+      }
+
+      .hero__inner {
+        align-items: flex-end;
+        width: min(100% - 32px, 560px);
+        min-height: 100svh;
+        padding: 64px 0 48px;
+      }
+
+      .eyebrow {
+        margin-bottom: 16px;
+        font-size: 0.7rem;
+      }
+
+      h1 {
+        max-width: 100%;
+        font-size: clamp(1.82rem, 8.8vw, 2.65rem);
+        line-height: 1.12;
+      }
+
+      .subhead {
+        margin-top: 20px;
+        font-size: 0.98rem;
+        line-height: 1.62;
+      }
+
+      .actions {
+        margin-top: 28px;
+      }
+
+      .cta {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 18px;
+        font-size: 0.82rem;
+      }
+
+      .note {
+        max-width: 100%;
+      }
+
+      .marquee__track {
+        animation-duration: 18s;
+      }
+
+      .marquee__group {
+        gap: 24px;
+        padding: 16px 12px;
+      }
+
+      .leak {
+        padding: 78px 0 88px;
+      }
+
+      .leak__inner {
+        width: min(100% - 32px, 560px);
+      }
+
+      .leak__title {
+        font-size: clamp(2.25rem, 12vw, 3.4rem);
+      }
+
+      .leak-dashboard {
+        grid-template-columns: 1fr;
+        margin-top: 38px;
+      }
+
+      .leak-dashboard__side {
+        padding: 24px;
+      }
+
+      .leak-row {
+        padding: 26px 24px;
+      }
+
+      .relief {
+        padding: 82px 0 94px;
+      }
+
+      .relief::before {
+        top: 44px;
+        font-size: 4.1rem;
+        white-space: nowrap;
+      }
+
+      .relief__inner {
+        width: min(100% - 32px, 560px);
+      }
+
+      .relief__title {
+        font-size: clamp(2.05rem, 10.8vw, 3.1rem);
+      }
+
+      .relief-system {
+        margin-top: 54px;
+        padding-top: 0;
+      }
+
+      .relief-system::before,
+      .relief-system__rail {
+        display: none;
+      }
+
+      .relief-steps {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .relief-step {
+        padding-left: 22px;
+        border-left: 1px solid rgba(17, 18, 20, 0.18);
+      }
+
+      .relief-step__number {
+        margin-bottom: 12px;
+      }
+
+      .relief-step p {
+        margin-top: 14px;
+      }
+
+      .relief-signature {
+        margin-top: 56px;
+      }
+
+      .relief-cta {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 18px;
+        font-size: 0.8rem;
+      }
+
+      .solution {
+        padding: 82px 0 92px;
+      }
+
+      .solution__inner {
+        width: min(100% - 32px, 560px);
+      }
+
+      .solution__title {
+        font-size: clamp(2.05rem, 10.8vw, 3.1rem);
+      }
+
+      .solution-flow {
+        gap: 52px;
+        margin-top: 52px;
+      }
+
+      .solution-item,
+      .solution-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .solution-item:nth-child(even) .solution-media,
+      .solution-item:nth-child(even) .solution-copy {
+        order: initial;
+      }
+
+      .solution-media,
+      .solution-media img {
+        min-height: 250px;
+      }
+
+      .method {
+        padding: 82px 0 94px;
+      }
+
+      .method__inner {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        width: min(100% - 32px, 560px);
+      }
+
+      .method-photo {
+        min-height: 520px;
+      }
+
+      .method-photo img {
+        min-height: 520px;
+        object-position: 50% 16%;
+      }
+
+      .method__title {
+        font-size: clamp(2.05rem, 10.8vw, 3.1rem);
+      }
+
+      .method-list {
+        margin-top: 42px;
+      }
+
+      .method-point {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 24px 0;
+      }
+
+      .final-cta {
+        padding: 86px 0 96px;
+      }
+
+      .final-cta__inner {
+        width: min(100% - 32px, 560px);
+      }
+
+      .final-cta__label::before,
+      .final-cta__label::after {
+        width: 28px;
+      }
+
+      .final-cta__title {
+        font-size: clamp(2.1rem, 10.8vw, 3.3rem);
+      }
+
+      .final-cta__button {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 18px;
+        font-size: 0.78rem;
+      }
+
+      .diagnostic-modal {
+        padding: 12px;
+      }
+
+      .diagnostic-modal__dialog {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+      }
+
+      .diagnostic-modal__aside {
+        display: none;
+      }
+
+      .diagnostic-modal__content {
+        max-height: 92vh;
+        padding: 26px 18px 34px;
+      }
+
+      .diagnostic-fields {
+        grid-template-columns: 1fr;
+      }
+
+      .question-step .field label {
+        font-size: clamp(1.65rem, 8vw, 2.35rem);
+      }
+
+      .diagnostic-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .diagnostic-button {
+        width: 100%;
+      }
+
+      .review-list div {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .marquee__track {
+        animation: none !important;
+      }
+
+      .relief::before {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="diagnostico">
+    <section class="hero__inner" aria-label="Diagnostico de demanda juridica">
+      <div class="hero__content">
+        <p class="eyebrow">Paulo Jr</p>
+        <h1>Seu escritório perde <span class="amount">R$ 2.147,00</span> todos os dias enquanto você espera pela próxima indicação.</h1>
+        <p class="subhead">
+          Clientes de <strong>alto ticket</strong> estão buscando o seu serviço agora, mas acabam fechando com concorrentes menos técnicos simplesmente porque eles são <strong>mais visíveis</strong> e possuem uma <strong>estrutura de autoridade</strong> que você ignora.        </p>
+        <div class="actions">
+          <a class="cta" href="#diagnostico" aria-label="Solicitar diagnóstico estratégico" data-open-diagnostic>
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16.02 3.2c-7.06 0-12.8 5.66-12.8 12.62 0 2.23.6 4.4 1.73 6.3L3.2 28.8l6.88-1.72a12.96 12.96 0 0 0 5.94 1.48c7.06 0 12.8-5.66 12.8-12.62S23.08 3.2 16.02 3.2Zm0 23.18c-1.82 0-3.6-.48-5.16-1.38l-.37-.22-4.08 1.02 1.08-3.92-.25-.4a10.34 10.34 0 0 1-1.62-5.56c0-5.75 4.66-10.44 10.4-10.44s10.4 4.69 10.4 10.44-4.66 10.46-10.4 10.46Zm5.72-7.82c-.31-.16-1.86-.91-2.14-1.01-.29-.11-.5-.16-.71.16-.2.31-.82 1.01-1 1.22-.18.2-.37.23-.68.08-.31-.16-1.32-.48-2.51-1.54a9.27 9.27 0 0 1-1.73-2.13c-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.2-.31.31-.52.1-.2.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.6c-.2 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.28 3.24c.16.2 2.22 3.35 5.38 4.7.75.32 1.34.52 1.8.66.76.24 1.45.2 1.99.12.61-.09 1.86-.75 2.12-1.48.26-.73.26-1.36.18-1.49-.08-.13-.29-.2-.61-.36Z"/>
+            </svg>
+            Quero estancar esse vazamento
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section class="marquee" aria-label="Manifesto de posicionamento">
+    <div class="marquee__track" aria-hidden="true">
+      <div class="marquee__group">
+        <span>Estratégia &gt; postzinho</span>
+        <i></i>
+        <span>Chega de ser "feirante"</span>
+        <i></i>
+        <span>Menos curtida, mais honorário</span>
+        <i></i>
+      </div>
+      <div class="marquee__group">
+        <span>Estratégia &gt; postzinho</span>
+        <i></i>
+        <span>Chega de ser "feirante"</span>
+        <i></i>
+        <span>Menos curtida, mais honorário</span>
+        <i></i>
+      </div>
+      <div class="marquee__group">
+        <span>Estratégia &gt; postzinho</span>
+        <i></i>
+        <span>Chega de ser "feirante"</span>
+        <i></i>
+        <span>Menos curtida, mais honorário</span>
+        <i></i>
+      </div>
+      <div class="marquee__group">
+        <span>Estratégia &gt; postzinho</span>
+        <i></i>
+        <span>Chega de ser "feirante"</span>
+        <i></i>
+        <span>Menos curtida, mais honorário</span>
+        <i></i>
+      </div>
+    </div>
+  </section>
+  <section class="leak" aria-labelledby="leak-title">
+    <div class="leak__inner">
+      <p class="leak__label">O vazamento</p>
+      <h2 class="leak__title" id="leak-title">Onde o seu dinheiro está indo?</h2>
+
+      <div class="leak-dashboard" aria-label="Diagnostico do vazamento de demanda">
+        <aside class="leak-dashboard__side">
+          <div class="metric">
+            <span class="metric__label">Perda silenciosa</span>
+            <span class="metric__value">R$ 2.147</span>
+            <p class="metric__caption">A cada dia em que a demanda qualificada passa por você e escolhe outro nome.</p>
+          </div>
+          <div class="leak-signal" aria-label="Sinais do problema">
+            <span><strong>Origem</strong> Indicação instável</span>
+            <span><strong>Canal</strong> Google subutilizado</span>
+            <span><strong>Impacto</strong> Autoridade invisível</span>
+          </div>
+        </aside>
+
+        <div class="leak-dashboard__main">
+          <article class="leak-row">
+            <div>
+              <span class="leak-row__kicker">01</span>
+              <h3>A Armadilha da Indicação</h3>
+            </div>
+            <p>Depender de indicação é viver de sorte. Se o telefone não toca, o escritório para. Isso não é negócio, é <strong>torcida</strong>.</p>
+          </article>
+
+          <article class="leak-row">
+            <div>
+              <span class="leak-row__kicker">02</span>
+              <h3>O "Advogado Feirante"</h3>
+            </div>
+            <p>Enquanto você faz posts genéricos com foto de martelo e café, o seu concorrente, que tecnicamente é pior que você, está dominando o Google e ficando com os seus clientes.</p>
+          </article>
+
+          <article class="leak-row">
+            <div>
+              <span class="leak-row__kicker">03</span>
+              <h3>O Diagnóstico</h3>
+            </div>
+            <p>Você está pagando um <strong>"imposto de invisibilidade"</strong>. Clientes de alto ticket não te acham, e os que acham não veem autoridade. Você está perdendo o jogo antes de entrar em campo.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="relief" aria-labelledby="relief-title">
+    <div class="relief__inner">
+      <p class="relief__label">O alívio</p>
+      <h2 class="relief__title" id="relief-title">Previsibilidade é ter clientes te procurando, não você correndo atrás deles.</h2>
+
+      <div class="relief-system" aria-label="Sistema de aquisição previsível">
+        <div class="relief-system__rail" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="relief-steps">
+          <article class="relief-step">
+            <span class="relief-step__number">01</span>
+            <h3>Saia da "Torcida"</h3>
+            <p>A indicação é um bônus, não uma estratégia de crescimento. Se você não sabe de onde virá o seu próximo contrato de alto valor, você não tem um negócio, tem um <strong>passatempo caro</strong>.</p>
+          </article>
+
+          <article class="relief-step">
+            <span class="relief-step__number">02</span>
+            <h3>O Sistema assume o trabalho sujo</h3>
+            <p>Enquanto agências genéricas tentam te transformar em "blogueiro", nós construímos um <strong>Canal de Aquisição Autônomo</strong>.</p>
+          </article>
+
+          <article class="relief-step">
+            <span class="relief-step__number">03</span>
+            <h3>Seu foco permanece no Direito</h3>
+            <p>O sistema cuida da visibilidade e da triagem; você foca apenas em atender casos que realmente valem o seu tempo.</p>
+          </article>
+        </div>
+      </div>
+
+      <p class="relief-signature">Posicionamento, autoridade e demanda</p>
+    </div>
+  </section>
+  <section class="solution" aria-labelledby="solution-title">
+    <div class="solution__inner">
+      <p class="solution__label">A solução</p>
+      <h2 class="solution__title" id="solution-title">Como colocamos seu escritório na rota do cliente de alto ticket.</h2>
+      <p class="solution__intro">Não é mágica, é <strong>engenharia de busca</strong> baseada em modelos que já geraram <strong>R$ 14 milhões de receita orgânica</strong>.</p>
+
+      <div class="solution-flow">
+        <article class="solution-item">
+          <figure class="solution-media">
+            <img src="assets/solution-geo.png" alt="Interface de mapa e domínio local em escritório jurídico premium">
+          </figure>
+          <div class="solution-copy">
+            <span class="solution-copy__number">01</span>
+            <h3>Domínio Local (GEO)</h3>
+            <p>Você se torna a única resposta lógica para quem busca um especialista na sua região. É o fim de ser <strong>"escondido"</strong> pelo concorrente menos técnico.</p>
+          </div>
+        </article>
+
+        <article class="solution-item">
+          <figure class="solution-media">
+            <img src="assets/solution-seo.png" alt="Estrutura de conteúdo jurídico e busca orgânica em mesa de estratégia">
+          </figure>
+          <div class="solution-copy">
+            <span class="solution-copy__number">02</span>
+            <h3>Conteúdo que Vende (SEO)</h3>
+            <p>Criamos materiais que resolvem dúvidas reais e instalam autoridade imediata. O cliente chega no seu WhatsApp já sabendo que você é o <strong>especialista certo</strong>.</p>
+          </div>
+        </article>
+
+        <article class="solution-item">
+          <figure class="solution-media">
+            <img src="assets/solution-edutainment.png" alt="Setup premium de produção de conteúdo jurídico educativo">
+          </figure>
+          <div class="solution-copy">
+            <span class="solution-copy__number">03</span>
+            <h3>Edutainment</h3>
+            <p>Conteúdo técnico com embalagem moderna. Você educa seu mercado e <strong>filtra os curiosos automaticamente</strong>.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="method" aria-labelledby="method-title">
+    <div class="method__inner">
+      <figure class="method-photo">
+        <img src="Man_seated_on_stool_suit_202605140151.jpeg" alt="Retrato de Paulo Jr">
+      </figure>
+
+      <div class="method__content">
+        <p class="method__label">O jeito Paulo de trabalhar</p>
+        <h2 class="method__title" id="method-title">Eu não sou o "cara do marketing". Sou o estrategista que monta seu sistema.</h2>
+
+        <div class="method-list">
+          <article class="method-point">
+            <span class="method-point__number">01</span>
+            <div>
+              <h3>Diagnóstico Real</h3>
+              <p>Analiso seu mercado para identificar onde o dinheiro está vazando antes de sugerir qualquer post.</p>
+            </div>
+          </article>
+
+          <article class="method-point">
+            <span class="method-point__number">02</span>
+            <div>
+              <h3>Flywheel de Crescimento</h3>
+              <p>Usamos o orgânico para validar o que funciona e o tráfego pago para escalar o seu faturamento.</p>
+            </div>
+          </article>
+
+          <article class="method-point">
+            <span class="method-point__number">03</span>
+            <div>
+              <h3>Foco em Honorário, não em Like</h3>
+              <p>Meu objetivo não é te deixar famoso, é te deixar lucrativo e previsível.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="final-cta" aria-labelledby="final-cta-title">
+    <div class="final-cta__inner">
+      <p class="final-cta__label">Próximo passo</p>
+      <h2 class="final-cta__title" id="final-cta-title">Pronto para assumir o controle da sua demanda?</h2>
+
+      <div class="final-cta__text">
+        <p><strong>O custo da espera:</strong> Cada dia sem um sistema é mais um dia perdendo <strong>R$ 2.147,00</strong> para a concorrência.</p>
+        <p><strong>Próximo Passo:</strong> Vamos fazer um diagnóstico estratégico do seu escritório e desenhar o seu plano de aquisição.</p>
+      </div>
+
+      <a class="final-cta__button" href="#diagnostico" data-open-diagnostic>Solicitar Diagnóstico Estratégico</a>
+    </div>
+  </section>
+  <div class="diagnostic-modal" id="diagnostic-modal" hidden>
+    <div class="diagnostic-modal__backdrop" data-close-diagnostic></div>
+    <div class="diagnostic-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="diagnostic-title">
+      <button class="diagnostic-modal__close" type="button" aria-label="Fechar formulário" data-close-diagnostic>×</button>
+
+      <aside class="diagnostic-modal__aside">
+        <strong>Diagnóstico estratégico para escritórios de advocacia.</strong>
+        <p>Sem questionário infinito. Só os dados necessários para entender seu momento, sua área e se existe espaço real para construir aquisição previsível.</p>
+      </aside>
+
+      <div class="diagnostic-modal__content">
+        <form class="diagnostic-form" id="diagnostic-form">
+          <div class="diagnostic-form__step" data-step="form">
+            <span class="diagnostic-form__kicker" data-question-count>Etapa 01 de 08</span>
+            <h2 id="diagnostic-title">Vamos entender seu escritório.</h2>
+            <p class="diagnostic-form__lead">Uma pergunta por vez. Rápido, direto e com revisão antes de solicitar.</p>
+
+            <div class="question-progress" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="question-step" data-question="0">
+              <div class="field">
+                <label for="lead-name">Qual é o seu nome?</label>
+                <input id="lead-name" name="name" type="text" autocomplete="name" required>
+                <p class="question-hint">Pode colocar nome e sobrenome, como você prefere ser chamado.</p>
+              </div>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button" type="button" data-next-question>Continuar</button>
+              </div>
+            </div>
+
+            <div class="question-step" data-question="1" hidden>
+              <div class="field">
+                <label for="lead-email">Qual email você usa para assuntos do escritório?</label>
+                <input id="lead-email" name="email" type="email" autocomplete="email" required>
+                <p class="question-hint">Use um email que você realmente acompanha.</p>
+              </div>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button diagnostic-button--ghost" type="button" data-prev-question>Voltar</button>
+                <button class="diagnostic-button" type="button" data-next-question>Continuar</button>
+              </div>
+            </div>
+
+            <div class="question-step" data-question="2" hidden>
+              <div class="field">
+                <label for="lead-phone">Qual WhatsApp podemos usar para falar com você?</label>
+                <input id="lead-phone" name="phone" type="tel" placeholder="(27) 98811-0158" autocomplete="tel" inputmode="tel" minlength="15" maxlength="15" pattern="\([0-9]{2}\) [0-9]{5}-[0-9]{4}" title="Digite um WhatsApp válido no formato (27) 98811-0158" required>
+                <p class="question-hint">É para o retorno do diagnóstico, sem enrolação.</p>
+              </div>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button diagnostic-button--ghost" type="button" data-prev-question>Voltar</button>
+                <button class="diagnostic-button" type="button" data-next-question>Continuar</button>
+              </div>
+            </div>
+
+            <div class="question-step" data-question="3" hidden>
+              <div class="field">
+                <label for="lead-instagram">Qual é o Instagram do escritório ou do advogado?</label>
+                <input id="lead-instagram" name="instagram" type="text" placeholder="@seuperfil" autocomplete="off" required>
+                <p class="question-hint">Serve para entender posicionamento, não para julgar curtida.</p>
+              </div>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button diagnostic-button--ghost" type="button" data-prev-question>Voltar</button>
+                <button class="diagnostic-button" type="button" data-next-question>Continuar</button>
+              </div>
+            </div>
+
+            <div class="question-step" data-question="4" hidden>
+              <div class="field">
+                <label for="lead-area">Qual é a principal área de atuação?</label>
+                <select id="lead-area" name="area" required>
+                  <option value="">Selecione</option>
+                  <option>Trabalhista</option>
+                  <option>Previdenciário</option>
+                  <option>Família e Sucessões</option>
+                  <option>Empresarial</option>
+                  <option>Tributário</option>
+                  <option>Imobiliário</option>
+                  <option>Criminal</option>
+                  <option>Cível</option>
+                  <option>Outra área</option>
+                </select>
+                <p class="question-hint">Escolha a área que mais representa o contrato que você quer atrair.</p>
+              </div>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button diagnostic-button--ghost" type="button" data-prev-question>Voltar</button>
+                <button class="diagnostic-button" type="button" data-next-question>Continuar</button>
+              </div>
+            </div>
+
+            <div class="question-step" data-question="5" hidden>
+              <div class="field">
+                <label for="lead-revenue">Qual faixa representa o faturamento mensal atual?</label>
+                <select id="lead-revenue" name="revenue" required>
+                  <option value="">Selecione</option>
+                  <option>Até R$ 20 mil</option>
+                  <option>R$ 20 mil a R$ 50 mil</option>
+                  <option>R$ 50 mil a R$ 100 mil</option>
+                  <option>R$ 100 mil a R$ 250 mil</option>
+                  <option>Acima de R$ 250 mil</option>
+                  <option>Prefiro falar na reunião</option>
+                </select>
+                <p class="question-hint">Isso ajuda a calibrar o plano de aquisição para o seu momento.</p>
+              </div>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button diagnostic-button--ghost" type="button" data-prev-question>Voltar</button>
+                <button class="diagnostic-button" type="button" data-next-question>Continuar</button>
+              </div>
+            </div>
+
+            <div class="question-step" data-question="6" hidden>
+              <label class="permission">
+                <input id="lead-permission" name="permission" type="checkbox" required>
+                <span>Autorizo o contato pelo Paulo Jr. para falar sobre o diagnóstico estratégico do meu escritório.</span>
+              </label>
+              <p class="question-hint">Sem permissão, sem contato. Simples assim.</p>
+              <div class="diagnostic-actions">
+                <button class="diagnostic-button diagnostic-button--ghost" type="button" data-prev-question>Voltar</button>
+                <button class="diagnostic-button" type="button" data-review-diagnostic>Verificar meus dados</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagnostic-form__step" data-step="review" hidden>
+            <span class="diagnostic-form__kicker">Etapa 08 de 08</span>
+            <h2>Confira antes de solicitar.</h2>
+            <p class="diagnostic-form__lead">Se algum dado estiver errado, volte e ajuste. Se estiver tudo certo, envie a solicitação.</p>
+
+            <dl class="review-list">
+              <div>
+                <dt>Nome</dt>
+                <dd data-review="name"></dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd data-review="email"></dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd data-review="phone"></dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd data-review="instagram"></dd>
+              </div>
+              <div>
+                <dt>Área</dt>
+                <dd data-review="area"></dd>
+              </div>
+              <div>
+                <dt>Faturamento</dt>
+                <dd data-review="revenue"></dd>
+              </div>
+              <div>
+                <dt>Permissão</dt>
+                <dd data-review="permission"></dd>
+              </div>
+            </dl>
+
+            <div class="diagnostic-actions">
+              <button class="diagnostic-button diagnostic-button--ghost" type="button" data-edit-diagnostic>Editar dados</button>
+              <button class="diagnostic-button" type="submit">Confirmar e ir para o WhatsApp</button>
+            </div>
+          </div>
+
+          <div class="diagnostic-form__step diagnostic-success" data-step="success" hidden>
+            <span class="diagnostic-form__kicker">Solicitação registrada</span>
+            <h2>Dados conferidos.</h2>
+            <p class="diagnostic-form__lead">Perfeito. Você será direcionado para o WhatsApp com os dados do diagnóstico preenchidos.</p>
+            <div class="diagnostic-actions">
+              <button class="diagnostic-button" type="button" data-close-diagnostic>Voltar para a página</button>
+            </div>
+          </div>
+        </form>
+        <iframe name="email-forward-frame" title="Envio do diagnóstico" hidden></iframe>
+        <form id="email-forward-form" action="https://formsubmit.co/paulojrzti@gmail.com" method="POST" target="email-forward-frame" hidden>
+          <input type="hidden" name="_subject" value="Novo diagnóstico estratégico - Paulo Jr">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="nome" value="">
+          <input type="hidden" name="email" value="">
+          <input type="hidden" name="whatsapp" value="">
+          <input type="hidden" name="instagram" value="">
+          <input type="hidden" name="area_de_atuacao" value="">
+          <input type="hidden" name="faturamento_mensal" value="">
+          <input type="hidden" name="permissao_de_contato" value="">
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var modal = document.getElementById("diagnostic-modal");
+      var form = document.getElementById("diagnostic-form");
+      var emailForwardForm = document.getElementById("email-forward-form");
+
+      if (!modal || !form) {
+        return;
+      }
+
+      var openButtons = document.querySelectorAll("[data-open-diagnostic]");
+      var closeButtons = modal.querySelectorAll("[data-close-diagnostic]");
+      var reviewButton = modal.querySelector("[data-review-diagnostic]");
+      var editButton = modal.querySelector("[data-edit-diagnostic]");
+      var steps = modal.querySelectorAll("[data-step]");
+      var questionSteps = modal.querySelectorAll("[data-question]");
+      var progressItems = modal.querySelectorAll(".question-progress span");
+      var nextButtons = modal.querySelectorAll("[data-next-question]");
+      var prevButtons = modal.querySelectorAll("[data-prev-question]");
+      var questionCount = modal.querySelector("[data-question-count]");
+      var currentQuestion = 0;
+      var fields = {
+        name: document.getElementById("lead-name"),
+        email: document.getElementById("lead-email"),
+        phone: document.getElementById("lead-phone"),
+        instagram: document.getElementById("lead-instagram"),
+        area: document.getElementById("lead-area"),
+        revenue: document.getElementById("lead-revenue"),
+        permission: document.getElementById("lead-permission")
+      };
+
+      function setStep(stepName) {
+        steps.forEach(function (step) {
+          step.hidden = step.getAttribute("data-step") !== stepName;
+        });
+      }
+
+      function getQuestionField(index) {
+        var step = questionSteps[index];
+
+        if (!step) {
+          return null;
+        }
+
+        return step.querySelector("input, select");
+      }
+
+      function setQuestion(index) {
+        currentQuestion = Math.max(0, Math.min(index, questionSteps.length - 1));
+
+        questionSteps.forEach(function (step, stepIndex) {
+          step.hidden = stepIndex !== currentQuestion;
+        });
+
+        progressItems.forEach(function (item, itemIndex) {
+          item.classList.toggle("is-active", itemIndex === currentQuestion);
+          item.classList.toggle("is-complete", itemIndex < currentQuestion);
+        });
+
+        if (questionCount) {
+          questionCount.textContent = "Etapa " + String(currentQuestion + 1).padStart(2, "0") + " de 08";
+        }
+
+        var field = getQuestionField(currentQuestion);
+
+        if (field) {
+          window.setTimeout(function () {
+            field.focus();
+          }, 60);
+        }
+      }
+
+      function validateQuestion() {
+        var field = getQuestionField(currentQuestion);
+
+        if (!field) {
+          return true;
+        }
+
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+
+        return true;
+      }
+
+      function formatPhone(value) {
+        var digits = value.replace(/\D/g, "").slice(0, 11);
+
+        if (digits.length <= 2) {
+          return digits ? "(" + digits : "";
+        }
+
+        if (digits.length <= 7) {
+          return "(" + digits.slice(0, 2) + ") " + digits.slice(2);
+        }
+
+        return "(" + digits.slice(0, 2) + ") " + digits.slice(2, 7) + "-" + digits.slice(7);
+      }
+
+      function openModal(event) {
+        if (event) {
+          event.preventDefault();
+        }
+
+        modal.hidden = false;
+        document.body.classList.add("modal-open");
+        setStep("form");
+        setQuestion(0);
+
+        requestAnimationFrame(function () {
+          modal.classList.add("is-open");
+        });
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+
+        window.setTimeout(function () {
+          modal.hidden = true;
+        }, 180);
+      }
+
+      function reviewData() {
+        if (!validateQuestion() || !form.reportValidity()) {
+          return;
+        }
+
+        modal.querySelector("[data-review='name']").textContent = fields.name.value;
+        modal.querySelector("[data-review='email']").textContent = fields.email.value;
+        modal.querySelector("[data-review='phone']").textContent = fields.phone.value;
+        modal.querySelector("[data-review='instagram']").textContent = fields.instagram.value;
+        modal.querySelector("[data-review='area']").textContent = fields.area.value;
+        modal.querySelector("[data-review='revenue']").textContent = fields.revenue.value;
+        modal.querySelector("[data-review='permission']").textContent = fields.permission.checked ? "Contato autorizado" : "Pendente";
+        setStep("review");
+      }
+
+      function buildDiagnosticMessage() {
+        return [
+          "Olá, Paulo. Solicito um diagnóstico estratégico para o meu escritório.",
+          "",
+          "Nome: " + fields.name.value,
+          "Email: " + fields.email.value,
+          "WhatsApp: " + fields.phone.value,
+          "Instagram: " + fields.instagram.value,
+          "Área de atuação: " + fields.area.value,
+          "Faturamento mensal: " + fields.revenue.value,
+          "Permissão de contato: " + (fields.permission.checked ? "Autorizada" : "Pendente")
+        ].join("\n");
+      }
+
+      function getWhatsAppUrl() {
+        return "https://wa.me/5527988110158?text=" + encodeURIComponent(buildDiagnosticMessage());
+      }
+
+      function sendToEmailAndWhatsApp() {
+        var whatsappUrl = getWhatsAppUrl();
+
+        if (emailForwardForm) {
+          emailForwardForm.elements.nome.value = fields.name.value;
+          emailForwardForm.elements.email.value = fields.email.value;
+          emailForwardForm.elements.whatsapp.value = fields.phone.value;
+          emailForwardForm.elements.instagram.value = fields.instagram.value;
+          emailForwardForm.elements.area_de_atuacao.value = fields.area.value;
+          emailForwardForm.elements.faturamento_mensal.value = fields.revenue.value;
+          emailForwardForm.elements.permissao_de_contato.value = fields.permission.checked ? "Autorizada" : "Pendente";
+          emailForwardForm.submit();
+        }
+
+        window.location.href = whatsappUrl;
+      }
+
+      openButtons.forEach(function (button) {
+        button.addEventListener("click", openModal);
+      });
+
+      closeButtons.forEach(function (button) {
+        button.addEventListener("click", closeModal);
+      });
+
+      fields.phone.addEventListener("input", function () {
+        fields.phone.value = formatPhone(fields.phone.value);
+      });
+
+      nextButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (validateQuestion()) {
+            setQuestion(currentQuestion + 1);
+          }
+        });
+      });
+
+      prevButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setQuestion(currentQuestion - 1);
+        });
+      });
+
+      reviewButton.addEventListener("click", reviewData);
+
+      editButton.addEventListener("click", function () {
+        setStep("form");
+        setQuestion(0);
+      });
+
+      form.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && modal.querySelector("[data-step='form']").hidden === false) {
+          var activeStep = questionSteps[currentQuestion];
+          var isPermission = activeStep && activeStep.querySelector("#lead-permission");
+
+          if (!isPermission) {
+            event.preventDefault();
+
+            if (validateQuestion()) {
+              setQuestion(currentQuestion + 1);
+            }
+          }
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        setStep("success");
+        window.setTimeout(sendToEmailAndWhatsApp, 500);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.hidden) {
+          closeModal();
+        }
+      });
+    }());
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      if (window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      gsap.set(".hero", {
+        filter: "brightness(0.82) contrast(1.04)"
+      });
+
+      gsap.set([".eyebrow", "h1", ".subhead", ".actions"], {
+        autoAlpha: 0,
+        y: 28
+      });
+
+      gsap.set(".amount", {
+        autoAlpha: 0,
+        y: 12,
+        scale: 0.96
+      });
+
+      gsap.set(".subhead", {
+        "--line-scale": 0
+      });
+
+      gsap.timeline({ defaults: { ease: "power3.out" } })
+        .to(".hero", {
+          filter: "brightness(1) contrast(1)",
+          duration: 1.35
+        }, 0)
+        .to(".eyebrow", {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.7
+        }, 0.16)
+        .to("h1", {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.95
+        }, 0.28)
+        .to(".amount", {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.72
+        }, 0.58)
+        .to(".subhead", {
+          autoAlpha: 1,
+          y: 0,
+          "--line-scale": 1,
+          duration: 0.82
+        }, 0.72)
+        .to(".actions", {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.72
+        }, 0.96);
+
+      if (window.ScrollTrigger) {
+        gsap.set([".leak__label", ".leak__title", ".leak-dashboard"], {
+          autoAlpha: 0,
+          y: 34
+        });
+
+        gsap.set(".leak-row", {
+          autoAlpha: 0,
+          y: 22
+        });
+
+        gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: ".leak",
+            start: "top 68%",
+            once: true
+          }
+        })
+          .to(".leak__label", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.62
+          })
+          .to(".leak__title", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.82
+          }, "-=0.36")
+          .to(".leak-dashboard", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.92
+          }, "+=0.08")
+          .to(".leak-row", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.62,
+            stagger: 0.12
+          }, "-=0.42");
+
+        gsap.set([".relief__label", ".relief__title", ".relief-step", ".relief-signature", ".relief-cta"], {
+          autoAlpha: 0,
+          y: 34
+        });
+
+        gsap.set(".relief-system", {
+          "--system-line": 0
+        });
+
+        gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: ".relief",
+            start: "top 68%",
+            once: true
+          }
+        })
+          .to(".relief__label", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.62
+          })
+          .to(".relief__title", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.9
+          }, "-=0.34")
+          .to(".relief-system", {
+            "--system-line": 1,
+            duration: 0.88
+          }, "-=0.18")
+          .to(".relief-step", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72,
+            stagger: 0.16
+          }, "-=0.48")
+          .to(".relief-signature", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.66
+          }, "-=0.18")
+          .to(".relief-cta", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.62
+          }, "-=0.18");
+
+        gsap.set([".solution__label", ".solution__title", ".solution__intro", ".solution-item"], {
+          autoAlpha: 0,
+          y: 38
+        });
+
+        gsap.set(".solution-media img", {
+          scale: 1.08
+        });
+
+        gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: ".solution",
+            start: "top 68%",
+            once: true
+          }
+        })
+          .to(".solution__label", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.58
+          })
+          .to(".solution__title", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.86
+          }, "-=0.28")
+          .to(".solution__intro", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72
+          }, "-=0.36")
+          .to(".solution-item", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.82,
+            stagger: 0.18
+          }, "-=0.16")
+          .to(".solution-media img", {
+            scale: 1.02,
+            duration: 1.1,
+            stagger: 0.12
+          }, "-=1");
+
+        gsap.set([".method-photo", ".method__label", ".method__title", ".method-point"], {
+          autoAlpha: 0,
+          y: 38
+        });
+
+        gsap.set(".method-photo img", {
+          scale: 1.06
+        });
+
+        gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: ".method",
+            start: "top 68%",
+            once: true
+          }
+        })
+          .to(".method-photo", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.9
+          })
+          .to(".method-photo img", {
+            scale: 1,
+            duration: 1.2
+          }, "-=0.9")
+          .to(".method__label", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.58
+          }, "-=0.58")
+          .to(".method__title", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.86
+          }, "-=0.3")
+          .to(".method-point", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.66,
+            stagger: 0.12
+          }, "-=0.26");
+
+        gsap.set([".final-cta__label", ".final-cta__title", ".final-cta__text", ".final-cta__button"], {
+          autoAlpha: 0,
+          y: 34
+        });
+
+        gsap.timeline({
+          defaults: { ease: "power3.out" },
+          scrollTrigger: {
+            trigger: ".final-cta",
+            start: "top 72%",
+            once: true
+          }
+        })
+          .to(".final-cta__label", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.58
+          })
+          .to(".final-cta__title", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.86
+          }, "-=0.28")
+          .to(".final-cta__text", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72
+          }, "-=0.32")
+          .to(".final-cta__button", {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.62
+          }, "-=0.18");
+      }
+    });
+  </script>
+</body>
+</html>
